@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Teachera
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Teachera** is a three-sided platform connecting aspiring educators in Indonesia with international school students and their parents, through a structured 10-week IGCSE tutoring certification program.
 
-Currently, two official plugins are available:
+🌐 **Live:** https://MKhairulHamid.github.io/teachera/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## What It Does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Educators** complete a 20-stage video portfolio program (2 stages/week, 10 weeks), peer-reviewing each other to unlock the next week
+- **Parents** browse verified tutors with public video proof of teaching quality
+- **Students** track progress through their tutor's profile
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Layer | Tech |
+|---|---|
+| Frontend | React 18 + TypeScript + Vite |
+| Styling | Tailwind CSS v4 |
+| Routing | React Router v6 (HashRouter for GitHub Pages) |
+| i18n | react-i18next (English + Indonesian) |
+| Icons | Lucide React |
+| Backend | Supabase (Auth + PostgreSQL + RLS) |
+| Deploy | GitHub Pages via GitHub Actions |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Local Development
+
+```bash
+# 1. Clone
+git clone https://github.com/MKhairulHamid/teachera.git
+cd teachera
+
+# 2. Install
+npm install
+
+# 3. Set env vars
+cp .env.example .env
+# Edit .env with your Supabase URL and anon key
+
+# 4. Run database migration
+# Paste supabase/migrations/001_initial_schema.sql into your Supabase SQL editor
+
+# 5. Start dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── layout/        # Navbar, AppLayout
+│   └── ui/            # Button, Card, Badge, Input
+├── contexts/          # AuthContext
+├── lib/               # supabase.ts, i18n.ts
+├── locales/           # en/common.json, id/common.json
+├── pages/
+│   ├── auth/          # Login, Register, VerifyEmail, ForgotPassword
+│   ├── educator/      # Dashboard, Stage, PeerReview, Profile, Onboarding
+│   ├── parent/        # Browse, Dashboard
+│   └── public/        # Landing, TutorProfile
+└── types/             # database.ts
+supabase/
+└── migrations/        # 001_initial_schema.sql
+.github/
+└── workflows/         # deploy.yml (GitHub Pages)
+```
+
+---
+
+## Environment Variables
+
+```
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+Add these as **GitHub Secrets** (`Settings → Secrets → Actions`) for the CI deploy to inject them at build time.
